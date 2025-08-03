@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker register</title>
+    {% include "register_style.html" %}
+</head>
+<body>
+<div class="form-wrapper">
+  <h1>Register</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+    <div class="form-item">
+      <input type="text" name="first_name" required="required" placeholder="first name"></input>
+    </div>
+     <div class="form-item">
+      <input type="text" name="last_name" required="required" placeholder="last name"></input>
+    </div>
+    <div class="form-item">
+      <input type="text" name="username" required="required" placeholder="username"></input>
+    </div>
+    <div class="form-item">
+      <input type="email" name="email" required="required" placeholder="Email Address"></input>
+    </div>
+    <div class="form-item">
+      <input type="password" name="password" required="required" placeholder="Password"></input>
+    </div>
+    <div class="button-panel">
+      <input type="submit" class="button" title="Register" value="Register"></input>
+    </div>
+  </form>
+  <div class="form-footer">
+    <p>Already have a account?<a href="/login/">Login</a></p>
+  </div>
+</div>
+</body>
+</html>
